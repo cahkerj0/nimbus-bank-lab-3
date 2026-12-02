@@ -1,0 +1,22 @@
+services:
+  nimbus:
+    build: .
+    image: nimbus-bank-lab:1.0.0
+    container_name: nimbus-bank
+    restart: unless-stopped
+    ports:
+      - "${NIMBUS_PORT:-3000}:3000"
+    environment:
+      PORT: "3000"
+      DB_PATH: /data/nimbus.db
+      VULN_MODE: "${VULN_MODE:-on}"
+    volumes:
+      - nimbus-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  nimbus-data:

@@ -1,0 +1,16 @@
+{
+  "name": "nimbus-bank-lab",
+  "version": "1.3.1",
+  "private": true,
+  "description": "Intentionally vulnerable digital retail banking demo app for WAF / virtual-patching labs",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node server.js --seed-only"
+  },
+  "dependencies": {}
+}
